@@ -2,7 +2,7 @@
 
 Personal site rebuilt on **Angular 22** with the Vite-based application builder, **Tailwind CSS 4**, and **Angular Material Icons**.
 
-Live site: [jmarlett93.github.io/marlett-software-93](https://jmarlett93.github.io/marlett-software-93)
+Live site: [jmarlett93.github.io](https://jmarlett93.github.io)
 
 ## Requirements
 
@@ -21,7 +21,7 @@ npm start
 npm run build:pages
 ```
 
-Builds with `--base-href /marlett-software-93/`, copies `404.html` for SPA routes, and flattens `docs/browser/` into `docs/` for GitHub Pages (`Settings → Pages → Deploy from branch → master → /docs`).
+Builds with `--base-href /`, copies `404.html` for SPA routes, and flattens `docs/browser/` into `docs/` for GitHub Pages (`Settings → Pages → Deploy from branch → master → /docs`).
 
 ```bash
 git add docs
