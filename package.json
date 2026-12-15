@@ -8,7 +8,8 @@
     "build:pages": "ng build --output-path docs --base-href / && node scripts/flatten-pages.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "postinstall": "node scripts/link-three-types.mjs"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -23,6 +24,7 @@
     "@angular/router": "^22.1.0",
     "pixi.js": "^8.19.0",
     "rxjs": "~7.8.0",
+    "three": "^0.187.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
@@ -30,6 +32,7 @@
     "@angular/cli": "^22.1.2",
     "@angular/compiler-cli": "^22.1.0",
     "@tailwindcss/postcss": "^4.3.3",
+    "@types/three": "^0.187.0",
     "postcss": "^8.5.25",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.3",

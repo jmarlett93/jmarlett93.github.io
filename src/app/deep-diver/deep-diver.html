@@ -1,0 +1,84 @@
+<div class="dive">
+  <div
+    #stage
+    class="dive__stage"
+    [class.is-stung]="stung()"
+    (pointerdown)="onPointerDown($event)"
+    (pointerup)="onPointerEnd($event)"
+    (pointercancel)="onPointerEnd($event)"
+    (lostpointercapture)="onPointerEnd($event)"
+    (contextmenu)="$event.preventDefault()"
+    tabindex="0"
+    role="application"
+    aria-describedby="dive-gestures"
+    aria-label="Freedive. Arrow keys swim at the current depth. A and D swim left and right. W rises, S dives. Jellyfish pass at their real size. Forty meters is the floor."
+  >
+    @if (lost()) {
+      <p class="dive__lost">The viewport lost the GPU.</p>
+    } @else {
+      <canvas #view aria-hidden="true"></canvas>
+    }
+    <p class="dive__depth" aria-hidden="true">
+      <b>{{ depthText() }}</b>
+      <span>m</span>
+    </p>
+    <div class="dive__gauge" aria-hidden="true">
+      <span class="dive__gauge-mark" [style.top.%]="depthPct()"></span>
+    </div>
+    <span class="dive__sky label">surface</span>
+    <span class="dive__floor label">40 m</span>
+  </div>
+
+  <p id="dive-gestures" class="text-sm text-marble-dim">
+    Tap to swim toward a spot. Double-tap to rise. Hold to dive. Aim at the diver to go straight up
+    or down.
+  </p>
+  <p class="sr-only" aria-live="polite">{{ depthAnnounce() }} deep</p>
+
+  <article class="dive__card" aria-live="polite">
+    @if (card(); as jelly) {
+      <header>
+        <h3>{{ jelly.common }}</h3>
+        <p class="dive__latin">{{ jelly.latin }}</p>
+      </header>
+      <dl>
+        <div>
+          <dt>Bell</dt>
+          <dd>{{ jelly.bell }}</dd>
+        </div>
+        <div>
+          <dt>Tentacles</dt>
+          <dd>{{ jelly.tentacles }}</dd>
+        </div>
+        <div>
+          <dt>Sting</dt>
+          <dd [class.is-hot]="stung()">{{ stung() ? 'Stung' : jelly.sting }}</dd>
+        </div>
+      </dl>
+      <p class="dive__note">{{ stung() ? jelly.stingNote : jelly.note }}</p>
+    } @else {
+      <header>
+        <h3>Open water</h3>
+        <p class="dive__latin">Nothing close enough to name</p>
+      </header>
+    }
+  </article>
+
+  <div class="dive__hold" role="group" aria-label="Swim">
+    @for (control of controls; track control.key) {
+      <button
+        type="button"
+        [attr.aria-label]="control.name"
+        (pointerdown)="hold($event, control.key)"
+        (pointerup)="release($event, control.key)"
+        (pointercancel)="release($event, control.key)"
+        (keydown.enter)="buttonKey($event, control.key)"
+        (keyup.enter)="buttonKey($event, control.key)"
+        (keydown.space)="buttonKey($event, control.key)"
+        (keyup.space)="buttonKey($event, control.key)"
+      >
+        {{ control.label }}
+      </button>
+    }
+  </div>
+</div>

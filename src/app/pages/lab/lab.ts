@@ -2,6 +2,7 @@ import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DeepDiver } from '../../deep-diver/deep-diver';
 import { SailingSimulator } from '../../sailing-simulator/sailing-simulator';
 import { PRIME_RANGE, countPrimesInRange } from '../../workers/prime-count';
 
@@ -27,7 +28,7 @@ type Experiment = {
 
 @Component({
   selector: 'app-lab',
-  imports: [DecimalPipe, RouterLink, SailingSimulator],
+  imports: [DecimalPipe, RouterLink, DeepDiver, SailingSimulator],
   templateUrl: './lab.html',
   styleUrl: './lab.css',
 })
@@ -39,6 +40,7 @@ export class Lab {
     'https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API';
 
   readonly sections: readonly LabSection[] = [
+    { id: 'dive', label: 'Dive' },
     { id: 'sailing', label: 'Sailing' },
     { id: 'web-workers', label: 'Threads' },
   ];
