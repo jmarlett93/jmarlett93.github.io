@@ -40,7 +40,7 @@ export class Lab {
     'https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API';
 
   readonly sections: readonly LabSection[] = [
-    { id: 'dive', label: 'Dive' },
+    { id: 'dive', label: 'Scuba' },
     { id: 'sailing', label: 'Sailing' },
     { id: 'web-workers', label: 'Threads' },
   ];
