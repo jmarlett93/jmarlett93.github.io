@@ -11,7 +11,7 @@
     tabindex="0"
     role="application"
     aria-describedby="dive-gestures"
-    aria-label="Freedive. Arrow keys swim at the current depth. A and D swim left and right. W rises, S dives. Jellyfish pass at their real size. Forty meters is the floor."
+    aria-label="Freedive"
   >
     @if (lost()) {
       <p class="dive__lost">The viewport lost the GPU.</p>
@@ -29,10 +29,14 @@
     <span class="dive__floor label">40 m</span>
   </div>
 
-  <p id="dive-gestures" class="text-sm text-marble-dim">
-    Tap to swim toward a spot. Double-tap to rise. Hold to dive. Aim at the diver to go straight up
-    or down.
-  </p>
+  <div id="dive-gestures" class="text-sm text-marble-dim">
+    <p>Explore the open ocean for jellyfish with screen taps or keyboard keys.</p>
+    <ul class="mt-2 list-disc space-y-1 pl-5">
+      <li>Tap to swim towards a spot.</li>
+      <li>Double-tap to swim to the surface.</li>
+      <li>Hold to dive.</li>
+    </ul>
+  </div>
   <p class="sr-only" aria-live="polite">{{ depthAnnounce() }} deep</p>
 
   <article class="dive__card" aria-live="polite">
